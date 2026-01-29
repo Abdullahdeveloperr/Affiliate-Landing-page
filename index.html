@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechDeals - Best Tech Products & Deals</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div id="header"></div> 
+    <script>
+        fetch("header.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+            })
+            .catch(error => console.log('Header not found'));
+    </script>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Find the Best Tech Deals</h2>
+            <p class="hero-subtitle">Curated products with exclusive discounts up to 40% off</p>
+            <a href="all-product.html" class="btn btn-hero">Browse Products</a>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+       
+        <!-- Products Grid -->
+        <section class="products-section" id="products">
+            <div class="container">
+                <h3 class="section-title">Featured Products</h3>
+                <p class="section-subtitle">Hand-picked deals just for you</p>
+
+                <!-- ADD THIS CATEGORY NAVBAR -->
+                <div class="category-filter-navbar">
+                    <div class="category-filter-scroll">
+                        <button class="category-filter-btn active" onclick="filterByCategory('all')">
+                            All Products
+                        </button>
+                        <!-- Category buttons will be added here by JavaScript -->
+                        <div id="categoryFilterButtons" style="display: contents;"></div>
+                    </div>
+                </div>
+                <!-- END OF CATEGORY NAVBAR -->
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+        </section>
+
+        <!-- Products Grid -->
+    </section>
+        <!-- Footer -->
+        <div id="footer"></div>
+
+        <script>
+            fetch("footer.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("footer").innerHTML = data;
+                })
+                .catch(error => console.log('Footer not found'));
+        </script>
+        <!-- Footer -->
+        <script src="product.js"></script>
+        <script src="main.js"></script>
+</body>
+
+</html>

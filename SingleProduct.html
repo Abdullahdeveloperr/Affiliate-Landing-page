@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - TechDeals</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .breadcrumb {
+            padding: 1rem 0;
+            font-size: 0.875rem;
+        }
+
+        .breadcrumb a {
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb span {
+            color: #6b7280;
+            margin: 0 0.5rem;
+        }
+
+        .product-detail-section {
+            padding: 3rem 1rem;
+        }
+
+        .product-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-detail-image {
+            background: linear-gradient(135deg, #e0e7ff 0%, #ede9fe 100%);
+            border-radius: 1rem;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .product-detail-image .emoji {
+            font-size: 12rem;
+        }
+
+        .product-detail-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: #ef4444;
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .product-detail-info h1 {
+            font-size: 2.5rem;
+            color: #111827;
+            margin-bottom: 1rem;
+        }
+
+        .product-detail-rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-detail-rating .stars {
+            display: flex;
+            gap: 0.25rem;
+            color: #fbbf24;
+            font-size: 1.5rem;
+        }
+
+        .product-detail-rating .reviews {
+            color: #6b7280;
+            font-size: 1rem;
+        }
+
+        .product-detail-pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-detail-pricing .current {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #4f46e5;
+        }
+
+        .product-detail-pricing .original {
+            font-size: 1.5rem;
+            color: #9ca3af;
+            text-decoration: line-through;
+        }
+
+        .product-detail-pricing .save {
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+
+        .product-description {
+            color: #4b5563;
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .product-features {
+            background: #f9fafb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-features h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #111827;
+        }
+
+        .product-features ul {
+            list-style: none;
+        }
+
+        .product-features li {
+            padding: 0.5rem 0;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn-large {
+            padding: 1.25rem 3rem;
+            font-size: 1.25rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .btn-buy-now {
+            background: #4f46e5;
+            color: white;
+            flex: 1;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-buy-now:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .similar-products-section {
+            background: #f9fafb;
+            padding: 4rem 1rem;
+        }
+
+        .similar-products-section .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .product-detail-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .product-detail-image .emoji {
+                font-size: 8rem;
+            }
+
+            .product-detail-info h1 {
+                font-size: 1.75rem;
+            }
+
+            .product-detail-pricing .current {
+                font-size: 2rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+   <!-- Header -->
+     <div id="header"></div>
+    <script>
+        fetch("header.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("header").innerHTML = data;
+            })
+            .catch(error => console.log('Header not found'));
+    </script>
+
+    <!-- Breadcrumb -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="index.html#products">Products</a>
+            <span>/</span>
+            <span id="breadcrumbProduct">Product Details</span>
+        </div>
+    </div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail-section">
+        <div class="container">
+            <div class="product-detail-grid">
+                <!-- Product Image -->
+                <div class="product-detail-image" id="productImage">
+                    <div class="emoji">🎧</div>
+                    <div class="product-detail-badge" id="productBadge">-35% OFF</div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-detail-info">
+                    <h1 id="productTitle">Premium Wireless Headphones</h1>
+                    
+                    <div class="product-detail-rating">
+                        <div class="stars" id="productStars">★★★★★</div>
+                        <span class="reviews" id="productReviews">4.8 (2,341 reviews)</span>
+                    </div>
+
+                    <div class="product-detail-pricing">
+                        <span class="current" id="productPrice">$129.99</span>
+                        <span class="original" id="productOriginalPrice">$199.99</span>
+                        <span class="save" id="productSave">Save $70</span>
+                    </div>
+
+                    <p class="product-description" id="productDescription">
+                        Experience premium sound quality with our top-rated wireless headphones. 
+                        Featuring active noise cancellation, 30-hour battery life, and comfortable 
+                        over-ear design perfect for music lovers and professionals.
+                    </p>
+
+                    <div class="product-features">
+                        <h3>Key Features:</h3>
+                        <ul id="productFeatures">
+                            <li>Active Noise Cancellation (ANC)</li>
+                            <li>30-hour battery life</li>
+                            <li>Premium sound quality</li>
+                            <li>Comfortable over-ear design</li>
+                            <li>Bluetooth 5.0 connectivity</li>
+                            <li>Built-in microphone for calls</li>
+                        </ul>
+                    </div>
+
+                    <div class="cta-buttons">
+                        <button class="btn btn-large btn-buy-now" id="buyNowBtn">
+                            Get This Deal Now
+                            <span>→</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Similar Products Section -->
+    <section class="similar-products-section">
+        <div class="container">
+            <h3 class="section-title">Similar Products You Might Like</h3>
+            <div class="products-grid" id="similarProductsGrid">
+                <!-- Similar products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+        <div id="footer"></div>
+    <script>
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            })
+            .catch(error => console.log('Footer not found'));
+    </script>
+    <script src="product.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
